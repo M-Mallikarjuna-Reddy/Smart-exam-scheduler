@@ -1,0 +1,13 @@
+{
+  "students": [
+    {
+      "id": "24110010493",
+      "name": "Arjun",
+      "department": "CSE",
+      "course": "B.Tech",
+      "subjects": [
+        "AI301"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "bookings": [
+    {
+      "student_id": "ST01",
+      "subject_code": "CS101",
+      "session_id": "CS101-S1"
+    },
+    {
+      "student_id": "ST02",
+      "subject_code": "MA102",
+      "session_id": "MA102-S2"
+    },
+    {
+      "student_id": "ST05",
+      "subject_code": "AI301",
+      "session_id": "AI301-S2"
+    },
+    {
+      "student_id": "ST07",
+      "subject_code": "EC201",
+      "session_id": "EC201-S1"
+    },
+    {
+      "student_id": "ST08",
+      "subject_code": "EC202",
+      "session_id": "EC202-S2"
+    },
+    {
+      "student_id": "ST11",
+      "subject_code": "PY201",
+      "session_id": "PY201-S1"
+    },
+    {
+      "student_id": "ST12",
+      "subject_code": "DB202",
+      "session_id": "DB202-S2"
+    },
+    {
+      "student_id": "24110010493",
+      "subject_code": "AI301",
+      "session_id": "AI301-S1"
+    }
+  ]
+}

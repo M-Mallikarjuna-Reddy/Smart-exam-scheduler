@@ -1,0 +1,2 @@
+# No external dependencies are required.
+# Python 3.11+ is enough to run this project.

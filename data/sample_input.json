@@ -1,0 +1,265 @@
+{
+  "time_slots": [
+    {
+      "id": "TS1",
+      "date": "2026-05-02",
+      "period": "AM",
+      "start_time": "09:00 AM",
+      "end_time": "11:00 AM"
+    },
+    {
+      "id": "TS2",
+      "date": "2026-05-02",
+      "period": "PM",
+      "start_time": "02:00 PM",
+      "end_time": "04:00 PM"
+    },
+    {
+      "id": "TS3",
+      "date": "2026-05-03",
+      "period": "AM",
+      "start_time": "09:00 AM",
+      "end_time": "11:00 AM"
+    },
+    {
+      "id": "TS4",
+      "date": "2026-05-03",
+      "period": "PM",
+      "start_time": "02:00 PM",
+      "end_time": "04:00 PM"
+    },
+    {
+      "id": "TS5",
+      "date": "2026-05-04",
+      "period": "AM",
+      "start_time": "09:00 AM",
+      "end_time": "11:00 AM"
+    },
+    {
+      "id": "TS6",
+      "date": "2026-05-04",
+      "period": "PM",
+      "start_time": "02:00 PM",
+      "end_time": "04:00 PM"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "R1",
+      "building": "Main Block",
+      "floor": "Ground Floor",
+      "room_no": "G-101",
+      "capacity": 4
+    },
+    {
+      "id": "R2",
+      "building": "Main Block",
+      "floor": "Ground Floor",
+      "room_no": "G-102",
+      "capacity": 4
+    },
+    {
+      "id": "R3",
+      "building": "Science Block",
+      "floor": "1st Floor",
+      "room_no": "S-201",
+      "capacity": 6
+    },
+    {
+      "id": "R4",
+      "building": "Science Block",
+      "floor": "1st Floor",
+      "room_no": "S-202",
+      "capacity": 6
+    },
+    {
+      "id": "R5",
+      "building": "Technology Block",
+      "floor": "2nd Floor",
+      "room_no": "T-301",
+      "capacity": 8
+    }
+  ],
+  "students": [
+    {
+      "id": "ST01",
+      "name": "Aarav",
+      "department": "CSE",
+      "course": "B.Tech",
+      "subjects": ["CS101", "MA102", "OS202"]
+    },
+    {
+      "id": "ST02",
+      "name": "Diya",
+      "department": "CSE",
+      "course": "B.Tech",
+      "subjects": ["CS101", "MA102", "OS202"]
+    },
+    {
+      "id": "ST03",
+      "name": "Kiran",
+      "department": "CSE",
+      "course": "B.Tech",
+      "subjects": ["CS101", "MA102", "AI301"]
+    },
+    {
+      "id": "ST04",
+      "name": "Nisha",
+      "department": "CSE",
+      "course": "B.Tech",
+      "subjects": ["CS101", "OS202", "AI301"]
+    },
+    {
+      "id": "ST05",
+      "name": "Rohan",
+      "department": "CSE",
+      "course": "B.Tech",
+      "subjects": ["MA102", "OS202", "AI301"]
+    },
+    {
+      "id": "ST06",
+      "name": "Sneha",
+      "department": "CSE",
+      "course": "B.Tech",
+      "subjects": ["CS101", "MA102", "OS202"]
+    },
+    {
+      "id": "ST07",
+      "name": "Varun",
+      "department": "ECE",
+      "course": "B.Tech",
+      "subjects": ["EC201", "EC202"]
+    },
+    {
+      "id": "ST08",
+      "name": "Meera",
+      "department": "ECE",
+      "course": "B.Tech",
+      "subjects": ["EC201", "EC202"]
+    },
+    {
+      "id": "ST09",
+      "name": "Ajay",
+      "department": "ECE",
+      "course": "B.Tech",
+      "subjects": ["EC201", "EC202"]
+    },
+    {
+      "id": "ST10",
+      "name": "Kavya",
+      "department": "ECE",
+      "course": "B.Tech",
+      "subjects": ["EC201", "EC202"]
+    },
+    {
+      "id": "ST11",
+      "name": "Anika",
+      "department": "IT",
+      "course": "BCA",
+      "subjects": ["PY201", "DB202"]
+    },
+    {
+      "id": "ST12",
+      "name": "Rahul",
+      "department": "IT",
+      "course": "BCA",
+      "subjects": ["PY201", "DB202"]
+    },
+    {
+      "id": "ST13",
+      "name": "Ishita",
+      "department": "IT",
+      "course": "BCA",
+      "subjects": ["PY201", "DB202"]
+    },
+    {
+      "id": "ST14",
+      "name": "Manav",
+      "department": "IT",
+      "course": "BCA",
+      "subjects": ["PY201", "DB202"]
+    }
+  ],
+  "subjects": [
+    {
+      "code": "CS101",
+      "name": "Programming Fundamentals",
+      "department": "CSE",
+      "course": "B.Tech",
+      "duration_hours": 2,
+      "session_count": 2,
+      "available_slot_ids": ["TS1", "TS2", "TS3", "TS5"],
+      "students": ["ST01", "ST02", "ST03", "ST04", "ST06"]
+    },
+    {
+      "code": "MA102",
+      "name": "Discrete Mathematics",
+      "department": "CSE",
+      "course": "B.Tech",
+      "duration_hours": 2,
+      "session_count": 2,
+      "available_slot_ids": ["TS1", "TS3", "TS4", "TS6"],
+      "students": ["ST01", "ST02", "ST03", "ST05", "ST06"]
+    },
+    {
+      "code": "OS202",
+      "name": "Operating Systems",
+      "department": "CSE",
+      "course": "B.Tech",
+      "duration_hours": 2,
+      "session_count": 2,
+      "available_slot_ids": ["TS2", "TS3", "TS5", "TS6"],
+      "students": ["ST01", "ST02", "ST04", "ST05", "ST06"]
+    },
+    {
+      "code": "AI301",
+      "name": "Artificial Intelligence",
+      "department": "CSE",
+      "course": "B.Tech",
+      "duration_hours": 2,
+      "session_count": 2,
+      "available_slot_ids": ["TS2", "TS4", "TS5", "TS6"],
+      "students": ["ST03", "ST04", "ST05"]
+    },
+    {
+      "code": "EC201",
+      "name": "Digital Circuits",
+      "department": "ECE",
+      "course": "B.Tech",
+      "duration_hours": 2,
+      "session_count": 2,
+      "available_slot_ids": ["TS1", "TS2", "TS4", "TS5"],
+      "students": ["ST07", "ST08", "ST09", "ST10"]
+    },
+    {
+      "code": "EC202",
+      "name": "Signals and Systems",
+      "department": "ECE",
+      "course": "B.Tech",
+      "duration_hours": 2,
+      "session_count": 2,
+      "available_slot_ids": ["TS2", "TS3", "TS5", "TS6"],
+      "students": ["ST07", "ST08", "ST09", "ST10"]
+    },
+    {
+      "code": "PY201",
+      "name": "Python Programming",
+      "department": "IT",
+      "course": "BCA",
+      "duration_hours": 2,
+      "session_count": 2,
+      "available_slot_ids": ["TS1", "TS4", "TS5", "TS6"],
+      "students": ["ST11", "ST12", "ST13", "ST14"]
+    },
+    {
+      "code": "DB202",
+      "name": "Database Systems",
+      "department": "IT",
+      "course": "BCA",
+      "duration_hours": 2,
+      "session_count": 2,
+      "available_slot_ids": ["TS2", "TS3", "TS4", "TS6"],
+      "students": ["ST11", "ST12", "ST13", "ST14"]
+    }
+  ]
+}
