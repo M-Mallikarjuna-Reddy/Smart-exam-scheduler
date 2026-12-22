@@ -299,7 +299,21 @@ def main() -> None:
         print(build_schedule_report(data, []))
         return
 
-    bookings = load_bookings(BOOKINGS_PATH)
+    try:
+        bookings = load_bookings(BOOKINGS_PATH)
+        sessions = build_session_lookup(data.sessions)
+        stale = sorted({
+            b.session_id for b in bookings
+            if b.session_id not in sessions or sessions[b.session_id].subject.code != b.subject_code
+        })
+        if stale:
+            raise ValueError("Missing or mismatched sessions: " + ", ".join(stale))
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as err:
+        parser.error(
+            f"Cannot use {BOOKINGS_PATH.name}: {err}. No files changed. "
+            "Back up bookings.json and restore the matching timetable before retrying. "
+            "Use --preview to inspect the current schedule."
+        )
     current_student = get_current_student(data)
     export_report(data, bookings)
 

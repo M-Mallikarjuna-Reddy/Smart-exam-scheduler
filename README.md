@@ -8,9 +8,10 @@ Plan exam sessions, assign rooms and let students reserve seats in a browser or 
 
 **[Launch the interactive demo](https://smart-exam-scheduler-mmr.squarealbum2048.chatgpt.site)** · [Download the standalone HTML](https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/raw/refs/heads/main/docs/scheduler.html)
 
-1. Choose a demo student from the top menu. With Aarav (ST01), book a CS101 session and check the room in **My timetable**.
-2. Switch to another student to see seat availability change. Use **Coordinator** to filter all sessions by department or subject.
-3. Use **Export CSV** for a spreadsheet or **Print / PDF** to save a timetable. Cancel a booking to free a seat or reset the demo to clear all local bookings.
+1. Select Aarav (ST01) and choose **Suggest remaining sessions** or **Suggest plan** on mobile. Review the dates and rooms before confirming. The planner keeps booked seats, avoids clashes and prefers spreading exams across days. If it cannot fit every remaining subject, it leaves the timetable unchanged.
+2. Choose **Switch** beside an alternative session to move an existing booking in one step. Choose **Go back** to keep your current seat.
+3. Try another profile to see capacity change. In **Coordinator**, filter by date, department or free seats. Search by subject, session ID or room.
+4. Use **Export CSV** for a spreadsheet or **Print / PDF** to save a timetable. Cancel a booking to free a seat or reset the demo to clear all local bookings.
 
 Each browser stores its own fictional bookings. The coordinator view is a simulation with no authentication. There is no shared campus database. Please keep real student records out of this demo.
 
@@ -58,7 +59,7 @@ See the [scheduling code](src/scheduler.py) and [terminal interface](src/main.py
 
 ## Local data and limitations
 
-The terminal app is a single-user demonstration. Student IDs select profiles without authentication. Bookings, the current student and custom profiles are saved in JSON files under `data/`. Use fictional details and keep local changes to these files and generated reports out of commits. Concurrent writes are unsupported.
+The terminal app is a single-user demonstration. Student IDs select profiles without authentication. Bookings, the current student and custom profiles are saved in JSON files under `data/`. Use fictional details and keep local changes to these files and generated reports out of commits. Concurrent writes are unsupported. If a saved session disappears or changes subject, the terminal app stops before writing. Back up `data/bookings.json`, restore the matching timetable and run `python src/main.py --preview` to inspect it before reopening the menu.
 
 ## Run the tests
 

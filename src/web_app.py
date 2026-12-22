@@ -16,7 +16,7 @@ def catalog(data):
         "students": [asdict(s) for s in data.students],
         "sessions": [
             dict(id=s.session_id, code=s.subject.code, name=s.subject.name,
-                 dept=s.subject.department, slot=s.time_slot.id, date=s.time_slot.date,
+                 dept=s.subject.department, course=s.subject.course, slot=s.time_slot.id, date=s.time_slot.date,
                  start=s.time_slot.start_time, end=s.time_slot.end_time,
                  location=s.location_label, seats=s.seat_limit)
             for s in data.sessions
@@ -42,7 +42,7 @@ def validate(data, rows):
 def build(data, server=False):
     template = (WEB / "template.html").read_text(encoding="utf-8")
     dataset = json.dumps(dict(catalog(data), server=server)).replace("<", r"\u003c")
-    return template.replace("/*STYLES*/", (WEB / "style.css").read_text()).replace(
+    return template.replace("/*STYLES*/", (WEB / "style.css").read_text(encoding="utf-8")).replace(
         "/*LOGIC*/", (WEB / "app.js").read_text(encoding="utf-8")
     ).replace("/*DATA*/", dataset)
 

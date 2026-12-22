@@ -45,3 +45,13 @@ class DemoTests(unittest.TestCase):
             self.skipTest("Node.js required for client test")
         subprocess.run(["node", str(ROOT / "tests/client.cjs")], check=True,
                        input=json.dumps(web_app.catalog(self.data)), text=True)
+
+    def test_offline_build_matches_source(self):
+        self.assertEqual((ROOT / "docs/scheduler.html").read_text(encoding="utf-8"),
+                         web_app.build(self.data))
+
+    def test_capacity_limit(self):
+        batch = [[student, "CS101-S1"] for student in ["ST01", "ST02", "ST03"]]
+        self.assertEqual(len(web_app.validate(self.data, batch)), 3)
+        with self.assertRaisesRegex(ValueError, "full"):
+            web_app.validate(self.data, batch + [["ST04", "CS101-S1"]])
