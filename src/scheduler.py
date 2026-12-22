@@ -315,6 +315,11 @@ def allocate_rooms(
 
 def create_exam_data(input_path: str | Path) -> ExamData:
     time_slots, rooms, students, subjects = load_input(input_path)
+    seen_slot_ids: set[str] = set()
+    for slot in time_slots:
+        if slot.id in seen_slot_ids:
+            raise ValueError(f"Duplicate time slot ID: {slot.id}")
+        seen_slot_ids.add(slot.id)
     conflicts = build_conflict_graph(subjects)
     planned_sessions = greedy_session_assignment(subjects, time_slots, conflicts)
     final_sessions = allocate_rooms(planned_sessions, rooms, time_slots)
