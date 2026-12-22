@@ -2,6 +2,12 @@
 
 Plan exam sessions, assign rooms and let students reserve seats from a Python terminal. The included dataset covers **8 subjects, 16 sessions and 34 bookable seats**.
 
+[View the full timetable](docs/timetable.md) · [Report a bug](https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/issues/new?template=bug.md) · [Share feedback](https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/issues/new?template=feedback.md)
+
+## Try it in your browser
+
+Open the [sample timetable](docs/timetable.md) and find CS101-S1. Can you tell where to go, when to arrive and how many seats are available? If anything is unclear, [tell us what you expected](https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/issues/new?template=feedback.md). The sample is read-only. For interactive booking, run the program locally.
+
 ## Preview the timetable
 
 Use Python 3.11 or later. The project uses only the standard library.
@@ -49,3 +55,9 @@ python -m unittest discover -s tests -v
 ```
 
 The [test suite](tests/test_scheduler.py) checks room allocation, booking rules, persistence and preview behavior. See [Contributing](CONTRIBUTING.md) for how to reproduce a bug or propose a change.
+
+## Help improve the scheduler
+
+Browse [beginner-friendly issues](https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [tasks that need help](https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). A reproducible example or feedback on the timetable is useful even without a code change.
+
+[Automated tests](https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/actions/workflows/tests.yml) run on pushes, pull requests and Mondays. They check that the published timetable still matches the program.

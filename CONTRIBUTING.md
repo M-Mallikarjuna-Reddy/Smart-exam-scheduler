@@ -13,3 +13,9 @@ Open an [issue](https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/iss
 5. Check `git diff --staged` for personal information, saved bookings and generated files before committing.
 
 In your pull request, explain the scheduling or booking rule affected, give a small example and include the test result. For changes to room selection, cover both spare capacity and tie-breaking.
+
+## First contribution
+
+Try [duplicate slot validation](https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/issues/2) or check [open issues](https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/issues) for current work. Read the discussion before starting so you can coordinate with anyone already working on a fix.
+
+If you intentionally change the sample output, regenerate the timetable from the repository root with `python -c "import subprocess, sys, pathlib; pathlib.Path('docs/timetable.md').write_bytes(subprocess.check_output([sys.executable, 'src/main.py', '--preview']))"`. Check the diff for unexpected changes before committing.

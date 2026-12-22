@@ -94,3 +94,19 @@ class ScheduleTests(unittest.TestCase):
         self.assertIn("Total booked seats: 0", result.stdout)
         for session in self.data.sessions:
             self.assertIn(session.session_id, result.stdout)
+
+    def test_published_timetable_matches_preview(self):
+        expected = (ROOT / "docs/timetable.md").read_text(encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "src/main.py"), "--preview"],
+            capture_output=True, text=True, check=True, timeout=10,
+        )
+        self.assertEqual(expected, result.stdout)
+
+    def test_invalid_session_counts(self):
+        from scheduler import split_enrollment
+
+        for count in (0, -1, True, 1.5, "2", None):
+            with self.subTest(count=count), self.assertRaisesRegex(ValueError, "session_count"):
+                split_enrollment(5, count)
+        self.assertEqual(split_enrollment(5, 2), [3, 2])

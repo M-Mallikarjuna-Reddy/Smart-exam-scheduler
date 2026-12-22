@@ -291,7 +291,10 @@ def main() -> None:
     parser.add_argument("--preview", action="store_true",
                         help="Print the sample timetable without reading or saving bookings.")
     args = parser.parse_args()
-    data = create_exam_data(INPUT_PATH)
+    try:
+        data = create_exam_data(INPUT_PATH)
+    except ValueError as error:
+        parser.error(f"{INPUT_PATH.name} - {error}")
     if args.preview:
         print(build_schedule_report(data, []))
         return

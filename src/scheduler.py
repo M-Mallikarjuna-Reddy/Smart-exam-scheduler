@@ -171,6 +171,8 @@ def build_conflict_graph(subjects: list[Subject]) -> dict[str, set[str]]:
 
 
 def split_enrollment(enrollment: int, session_count: int) -> list[int]:
+    if type(session_count) is not int or session_count < 1:
+        raise ValueError("session_count must be a positive integer.")
     base, remainder = divmod(enrollment, session_count)
     targets = []
     for index in range(session_count):
