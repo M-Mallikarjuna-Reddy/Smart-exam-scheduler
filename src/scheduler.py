@@ -157,6 +157,14 @@ def load_input(input_path: str | Path) -> tuple[list[TimeSlot], list[Room], list
     return time_slots, rooms, students, subjects
 
 
+def validate_unique_time_slot_ids(time_slots: list[TimeSlot]) -> None:
+    seen_ids: set[str] = set()
+    for slot in time_slots:
+        if slot.id in seen_ids:
+            raise ValueError(f"Duplicate time slot ID: {slot.id}")
+        seen_ids.add(slot.id)
+
+
 def build_conflict_graph(subjects: list[Subject]) -> dict[str, set[str]]:
     conflicts: dict[str, set[str]] = {subject.code: set() for subject in subjects}
 
@@ -265,6 +273,7 @@ def choose_rooms_with_dp(required_capacity: int, available_rooms: list[Room]) ->
 def allocate_rooms(
     planned_sessions: list[PlannedSession], rooms: list[Room], time_slots: list[TimeSlot]
 ) -> list[ExamSession]:
+    validate_unique_time_slot_ids(time_slots)
     sessions_by_slot: dict[str, list[PlannedSession]] = defaultdict(list)
     for session in planned_sessions:
         sessions_by_slot[session.slot_id].append(session)
@@ -315,6 +324,7 @@ def allocate_rooms(
 
 def create_exam_data(input_path: str | Path) -> ExamData:
     time_slots, rooms, students, subjects = load_input(input_path)
+    validate_unique_time_slot_ids(time_slots)
     conflicts = build_conflict_graph(subjects)
     planned_sessions = greedy_session_assignment(subjects, time_slots, conflicts)
     final_sessions = allocate_rooms(planned_sessions, rooms, time_slots)

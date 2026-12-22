@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -110,3 +111,21 @@ class ScheduleTests(unittest.TestCase):
             with self.subTest(count=count), self.assertRaisesRegex(ValueError, "session_count"):
                 split_enrollment(5, count)
         self.assertEqual(split_enrollment(5, 2), [3, 2])
+
+    def test_unmodified_sample_generates_16_sessions(self):
+        self.assertEqual(len(self.data.sessions), 16)
+
+    def test_duplicate_time_slot_id_rejected(self):
+        payload = json.loads((ROOT / "data/sample_input.json").read_text(encoding="utf-8"))
+        repeated_id = payload["time_slots"][0]["id"]
+        payload["time_slots"].append(dict(payload["time_slots"][0]))
+
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "duplicate_slots.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaises(ValueError) as context:
+                create_exam_data(path)
+
+        message = str(context.exception).lower()
+        self.assertIn("duplicate", message)
+        self.assertIn(repeated_id.lower(), message)
