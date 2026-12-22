@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 from scheduler import (
@@ -286,7 +287,15 @@ def view_student_bookings(data, bookings, student) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Browse and book exam sessions.")
+    parser.add_argument("--preview", action="store_true",
+                        help="Print the sample timetable without reading or saving bookings.")
+    args = parser.parse_args()
     data = create_exam_data(INPUT_PATH)
+    if args.preview:
+        print(build_schedule_report(data, []))
+        return
+
     bookings = load_bookings(BOOKINGS_PATH)
     current_student = get_current_student(data)
     export_report(data, bookings)

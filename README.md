@@ -1,91 +1,51 @@
 # Smart Exam Scheduler
 
-`Smart Exam Scheduler` is an interactive Python project for exam slot booking. Students can check free exam slots by `department`, `course`, and `subject`, then book an available slot and view the exam location.
+Plan exam sessions, assign rooms and let students reserve seats from a Python terminal. The included dataset covers **8 subjects, 16 sessions and 34 bookable seats**.
 
-This project demonstrates:
+## Preview the timetable
 
-- `Greedy Algorithm` to place subject exam sessions into free time slots
-- `Dynamic Programming (DP)` to choose the best room allocation with minimum extra capacity
+Use Python 3.11 or later. The project uses only the standard library.
 
-## Features
-
-- run with a simple command: `python src/main.py`
-- browse exam slots by department, course, and subject
-- show exam date, AM/PM, start time, and end time
-- show slot status as `AVAILABLE`, `FULL`, or `BOOKED BY YOU`
-- show booked seat count for every slot
-- show exam location with building, floor, and room number
-- take the student ID from the student and store it for later use
-- store bookings in [data/bookings.json](/C:/Users/malli/Desktop/smart-exam-scheduler/data/bookings.json)
-- store the current student in [data/current_student.json](/C:/Users/malli/Desktop/smart-exam-scheduler/data/current_student.json)
-- export the latest report to [outputs/sample_schedule.md](/C:/Users/malli/Desktop/smart-exam-scheduler/outputs/sample_schedule.md)
-
-## Project Structure
-
-```text
-smart-exam-scheduler/
-|-- src/
-|-- data/
-|-- outputs/
-|-- docs/
-|-- README.md
-`-- requirements.txt
+```sh
+git clone https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler.git
+cd Smart-exam-scheduler
+python src/main.py --preview
 ```
 
-## Algorithms Used
+The preview prints a Markdown timetable using [sample data](data/sample_input.json). It skips student selection, ignores saved bookings and writes no report or student records. On Windows, use `py` if `python` is unavailable.
 
-### Greedy Scheduling
+### Example from the sample timetable
 
-The system reads the free slot list for each subject and greedily assigns exam sessions to the best available time slots. It prefers slots with fewer conflicts and lower current load.
+| Session | Subject | Date and time | Location | Available seats |
+| --- | --- | --- | --- | ---: |
+| CS101-S1 | Programming Fundamentals | 2 May 2026, 9–11 AM | Main Block, Ground Floor, G-101 | 3 |
+| EC201-S1 | Digital Circuits | 2 May 2026, 9–11 AM | Main Block, Ground Floor, G-102 | 2 |
 
-### Dynamic Programming Room Allocation
+## Try a booking
 
-After the slots are chosen, DP selects the room combination that can hold the required students while minimizing wasted seats.
+1. Run `python src/main.py`. Enter `ST01` when prompted or choose **4** to switch students if an ID is already saved.
+2. Choose **1** to browse sessions for your subjects. Look for an available session for CS101.
+3. Choose **2** to reserve a seat, then **3** to check the date, time and room.
+4. Choose **5** to export the [booking report](outputs/sample_schedule.md) or **6** to exit.
 
-## How To Run In VS Code
+Other demo IDs include ST07 for ECE and ST11 for IT. The sample dates are fixed for reproducible demonstrations.
 
-1. Open the folder `C:\Users\malli\Desktop\smart-exam-scheduler` in VS Code.
-2. Open the terminal inside VS Code.
-3. Run:
+## How scheduling works
 
-```bash
-python src/main.py
+- **Time slots.** The scheduler connects subjects that share students. It schedules highly connected subjects first, preferring available slots with fewer conflicts and lower load. This greedy approach can leave conflicts in a constrained timetable.
+- **Room allocation.** Dynamic programming tracks achievable seat totals. For a session with 10 students, rooms with 4 and 6 seats beat a single 11-seat room. At equal capacity, fewer rooms win.
+- **Booking.** The program checks registration, seat limits, duplicate subjects and clashes with exams already booked in the same slot.
+
+See the [scheduling code](src/scheduler.py) and [terminal interface](src/main.py).
+
+## Local data and limitations
+
+This is a single-user demonstration. Student IDs select profiles without authentication. Bookings, the current student and custom profiles are saved in JSON files under `data/`. Use fictional details and keep local changes to these files and generated reports out of commits. Concurrent writes are unsupported.
+
+## Run the tests
+
+```sh
+python -m unittest discover -s tests -v
 ```
 
-On the first run, the program asks the student to enter their own `student ID` and saves it. If that ID is new, the app asks for the student's name, department, course, and subjects once, saves that profile, and then reuses it automatically until you choose `Change student ID`.
-
-## Menu Options
-
-When the program starts, you can:
-
-1. Browse exam slots
-2. Book exam slot
-3. View student bookings
-4. Change student ID
-5. Export latest report
-6. Exit
-
-## Demo Student IDs
-
-You can test the program with these sample IDs:
-
-- `ST01`, `ST02`, `ST03`, `ST04`, `ST05`, `ST06` for `CSE / B.Tech`
-- `ST07`, `ST08`, `ST09`, `ST10` for `ECE / B.Tech`
-- `ST11`, `ST12`, `ST13`, `ST14` for `IT / BCA`
-
-## Main Files
-
-- [src/main.py](/C:/Users/malli/Desktop/smart-exam-scheduler/src/main.py)
-- [src/scheduler.py](/C:/Users/malli/Desktop/smart-exam-scheduler/src/scheduler.py)
-- [data/sample_input.json](/C:/Users/malli/Desktop/smart-exam-scheduler/data/sample_input.json)
-- [data/bookings.json](/C:/Users/malli/Desktop/smart-exam-scheduler/data/bookings.json)
-- [outputs/sample_schedule.md](/C:/Users/malli/Desktop/smart-exam-scheduler/outputs/sample_schedule.md)
-
-## Submission Idea
-
-For GitHub submission, you can explain that:
-
-- students choose slots based on department, course, and subject
-- greedy scheduling is used to place sessions into free slots
-- DP is used for room assignment
-- the system shows both available and booked slots with exact exam location
+The [test suite](tests/test_scheduler.py) checks room allocation, booking rules, persistence and preview behavior. See [Contributing](CONTRIBUTING.md) for how to reproduce a bug or propose a change.
