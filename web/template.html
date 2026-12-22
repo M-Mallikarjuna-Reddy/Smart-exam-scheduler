@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Exam Scheduler</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#96efcf"/><path d="M5 15L18 8L31 15L18 22Z M10 20V25Q18 31 26 25V20L18 24Z" fill="#102e40"/><path d="M30 15v9" stroke="#102e40" stroke-width="2"/></svg>Smart Exam Scheduler</div>
+<nav><button id="student">My exams</button><button id="admin">Coordinator</button></nav>
+<label class="person"><span id="avatar"></span><select id="profile" aria-label="Demo student"></select></label>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div><div class="eyebrow">MAY 2026 &nbsp; / &nbsp; DEMO TERM</div><h1 id="title">Exam booking</h1><p id="subtitle">Choose one session for each subject.</p></div>
+<svg class="campus" viewBox="0 0 490 170" aria-hidden="true">
+<defs>
+<pattern id="windows" width="21" height="27" patternUnits="userSpaceOnUse"><path fill="#508786" d="M4 2h9v18H4z"/><path stroke="#bce3d7" d="M8 2v18M4 9h9"/></pattern>
+<g id="tree"><path fill="#439888" d="M0 0C-40 0-8-101 0-101S40 0 0 0"/><path stroke="#175765" stroke-width="3" d="M0 12V-63M0-23l10-16M0-32l-9-16"/></g>
+<g id="wing"><path fill="#a0d3c6" d="M0 0h152v78H0z"/><path fill="url(#windows)" d="M5 7h146v51H5z"/><path fill="#256269" d="M-5 0l15-15h132l15 15z"/><path stroke="#f4f9dc" stroke-width="4" d="M0 2h152M0 33h152"/></g>
+</defs>
+<circle cx="353" cy="77" r="62" fill="#ffdb85"/>
+<path fill="#fff" opacity=".8" d="M30 78q4-14 22-12q15-32 42-6q24-5 30 18ZM364 44q8-16 25-12q23-30 43 2q21-2 24 10Z"/>
+<path d="M0 164Q50 110 104 132Q191 55 283 129Q418 69 490 109V170H0" fill="#94d5c3"/>
+<g stroke="#27656a" fill="none" stroke-width="2"><path d="M146 41q6-2 11 5q4-9 11-9M186 22q5-1 8 4q3-7 9-7M405 65q5-2 9 4q4-7 9-6"/></g>
+<use href="#wing" x="97" y="109"/><use href="#wing" x="308" y="109"/>
+<path d="M251 104V54h56v50" fill="#fff3d4"/><path d="M245 57l34-36 34 36z" fill="#1d5961"/><path d="M279 24V4l23 6-23 5" fill="#218379" stroke="#1d5961"/>
+<circle cx="279" cy="76" r="14" fill="white" stroke="#22616a" stroke-width="3"/><path d="M279 67v9l7 4" stroke="#22616a" stroke-width="2" fill="none"/>
+<path d="M211 116l68-26 68 26v54H211Z" fill="#fff5db"/><path d="M206 116l73-27 73 27z" fill="#34817c" stroke="#174e59" stroke-width="4"/>
+<path d="M220 123h118v47H220z" fill="#29636c"/><path stroke="#fff3d4" stroke-width="11" d="M232 122v45m24-45v45m46-45v45m24-45v45"/>
+<path fill="#133e52" d="M267 170v-25a12 12 0 0 1 24 0v25"/><path stroke="#fff3d4" stroke-width="6" d="M206 166h146"/>
+<use href="#tree" x="100" y="163"/><use href="#tree" transform="translate(151 170) scale(.65)"/><use href="#tree" x="449" y="165"/>
+<path fill="#226b67" d="M0 170q24-28 49-13q21-39 44-5q43-8 51 18h206q4-26 33-18q32-49 60-3q39-12 47 21"/>
+</svg>
+</section>
+<div id="content"></div>
+<footer><span id="storage"></span><a href="https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/issues/new?template=feedback.md" target="_blank" rel="noopener">Give feedback</a><a href="https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler">GitHub</a><button id="reset">Reset demo</button></footer>
+</main>
+<dialog id="modal"><form method="dialog"><h2 id="question"></h2><p id="detail"></p><div class="actions"><button value="cancel">Go back</button><button class="primary" value="ok" id="confirm"></button></div></form></dialog>
+<div role="status" id="toast"></div>
+<script>const data = /*DATA*/;</script>
+<script>/*LOGIC*/</script>
+</body>
+</html>

@@ -1,12 +1,24 @@
 # Smart Exam Scheduler
 
-Plan exam sessions, assign rooms and let students reserve seats from a Python terminal. The included dataset covers **8 subjects, 16 sessions and 34 bookable seats**.
+Plan exam sessions, assign rooms and let students reserve seats in a browser or a Python terminal. The included dataset covers **8 subjects, 16 sessions and 34 bookable seats**.
 
 [View the full timetable](docs/timetable.md) · [Report a bug](https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/issues/new?template=bug.md) · [Share feedback](https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/issues/new?template=feedback.md)
 
 ## Try it in your browser
 
-Open the [sample timetable](docs/timetable.md) and find CS101-S1. Can you tell where to go, when to arrive and how many seats are available? If anything is unclear, [tell us what you expected](https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/issues/new?template=feedback.md). The sample is read-only. For interactive booking, run the program locally.
+**[Launch the interactive demo](https://smart-exam-scheduler-mmr.squarealbum2048.chatgpt.site)** · [Download the standalone HTML](https://github.com/M-Mallikarjuna-Reddy/Smart-exam-scheduler/raw/refs/heads/main/docs/scheduler.html)
+
+1. Choose a demo student from the top menu. With Aarav (ST01), book a CS101 session and check the room in **My timetable**.
+2. Switch to another student to see seat availability change. Use **Coordinator** to filter all sessions by department or subject.
+3. Use **Export CSV** for a spreadsheet or **Print / PDF** to save a timetable. Cancel a booking to free a seat or reset the demo to clear all local bookings.
+
+Each browser stores its own fictional bookings. The coordinator view is a simulation with no authentication. There is no shared campus database. Please keep real student records out of this demo.
+
+## Run the web app locally
+
+Use Python 3.11 or later from the repository root. Run `python src/web_app.py` and open [localhost:8000](http://127.0.0.1:8000). The server validates each submitted booking list with the Python scheduling rules. It keeps no student state between requests. The hosted demo uses the same generated timetable with browser-side checks.
+
+To rebuild the offline file after editing [the interface](web) or the trusted sample dataset, run `python src/web_app.py --build docs/scheduler.html`. Open that file directly or serve it on a static host. Only use trusted, fictional sample data. To run the browser logic test as part of the Python suite, install Node.js 20 or later.
 
 ## Preview the timetable
 
@@ -46,7 +58,7 @@ See the [scheduling code](src/scheduler.py) and [terminal interface](src/main.py
 
 ## Local data and limitations
 
-This is a single-user demonstration. Student IDs select profiles without authentication. Bookings, the current student and custom profiles are saved in JSON files under `data/`. Use fictional details and keep local changes to these files and generated reports out of commits. Concurrent writes are unsupported.
+The terminal app is a single-user demonstration. Student IDs select profiles without authentication. Bookings, the current student and custom profiles are saved in JSON files under `data/`. Use fictional details and keep local changes to these files and generated reports out of commits. Concurrent writes are unsupported.
 
 ## Run the tests
 
